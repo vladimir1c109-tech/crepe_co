@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crepe & Co. - Sucursales</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url("fondo3.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    header {
+      background: rgba(40, 37, 37, 0.9);
+      backdrop-filter: blur(6px);
+      padding: 5px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      width: 250px;
+      height: auto;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav img {
+      height: 55px;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    nav img:hover {
+      transform: scale(1.05);
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu li {
+      margin: 0 20px;
+    }
+
+    .menu a {
+      color: #f5f5f5;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+    }
+
+    .menu a:hover {
+      color: #f4c542;
+      border-bottom: 2px solid #f4c542;
+      padding-bottom: 3px;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 70px auto;
+      padding: 40px;
+      background: rgba(250, 249, 248, 0.95);
+      border-radius: 18px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+      animation: fadeIn 1.2s ease;
+    }
+
+    section h1 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 60px;
+      color: #000000;
+      margin-bottom: 40px;
+    }
+
+    .grid-sucursales {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .sucursal {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sucursal:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    }
+
+    .sucursal img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      transition: transform 0.4s ease;
+    }
+
+    .sucursal img:hover {
+      transform: scale(1.05);
+    }
+
+    .sucursal h3 {
+      font-size: 22px;
+      color: #131212;
+      margin-bottom: 15px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .boton, .boton-carrito {
+      display: inline-block;
+      padding: 10px 18px;
+      margin: 8px 6px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .boton {
+      background: #6a4e42;
+      color: #fff;
+    }
+
+    .boton:hover {
+      background: #a67856;
+      transform: translateY(-2px);
+    }
+
+    .boton-carrito {
+      background: #f4c542;
+      color: #3a2c2c;
+    }
+
+    .boton-carrito:hover {
+      background: #ffd65a;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      position: relative;
+      background: rgba(68, 68, 68, 0.95);
+      color: #f3f1f1;
+      padding: 40px 15px;
+      border-top: 1px solid #ccc;
+      text-align: center;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      position: relative;
+    }
+
+    
+    .logo-footer {
+      position: absolute;
+      left: 1px;
+      top: 10%; 
+      transform: translateY(-50%);
+      width: 120px;
+    }
+
+    footer h2, footer p {
+      text-align: center;
+      margin: 0;
+    }
+
+    .social-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+    }
+
+    .social-container img {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      object-fit: cover;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .social-container img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <img src="LOGO_2.png" alt="logo crepe & co" class="logo">
+      <ul class="menu">
+        <li><a href="crepe & co.html">INICIO</a></li>
+        <li><a href="contacto.html">SUCURSALES</a></li>
+        <li><a href="delivery.html">DELIVERY</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section>
+    <center><h1>SUCURSALES</h1></center>
+    <div class="grid-sucursales">
+      <div class="sucursal">
+        <img src="central.jpg" alt="Sucursal Neza-Lunar">
+        <h3>NEZA-LUNAR</h3>
+        <a href="https://maps.app.goo.gl/75JvxrxXGxe1mkiG9" target="_blank" class="boton">MAPA</a>
+        <a href="reservacion.html" target="_blank" class="boton-carrito">RESERVAR</a>
+      </div>
+
+      <div class="sucursal">
+        <img src="sombrilla.jpg" alt="Sucursal Blue-Kis">
+        <h3>BLUE-KIS</h3>
+        <a href="https://maps.app.goo.gl/buMjXYxCt7vUb1zw8" target="_blank" class="boton">MAPA</a>
+        <a href="reservacion.html" target="_blank" class="boton-carrito">RESERVAR</a>
+      </div>
+
+      <div class="sucursal">
+        <img src="formal.jpg" alt="Sucursal Thunder-Storm">
+        <h3>THUNDER-STORM</h3>
+        <a href="https://maps.app.goo.gl/nySG6rfNgGjjCnpR6" target="_blank" class="boton">MAPA</a>
+        <a href="reservacion.html" target="_blank" class="boton-carrito">RESERVAR</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <img src="LOGO SOLO.png" alt="Logo Crepe & Co." class="logo-footer">
+
+      <h2>¡Síguenos en nuestras redes sociales!</h2>
+
+      <div class="social-container">
+        <a href="https://www.facebook.com/cafeteria CrespeCo" target="_blank"><img src="facebook.png" alt="Facebook"></a>
+        <a href="https://www.tiktok.com/@crepe_co_" target="_blank"><img src="tik-tok.png" alt="TikTok"></a>
+        <a href="https://www.instagram.com/crepe_co_" target="_blank"><img src="instagram.png" alt="Instagram"></a>
+      </div>
+
+      <p>© 2025 Crepe & Co. | Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

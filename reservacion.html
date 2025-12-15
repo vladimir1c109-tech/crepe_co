@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crepe & Co. - Reservación</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: url("fondo3.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    header {
+      background: rgba(40, 37, 37, 0.9);
+      backdrop-filter: blur(6px);
+      padding: 10px 15px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      width: 250px;  
+      height: auto;   
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav img {
+      height: 55px;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    nav img:hover {
+      transform: scale(1.05);
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu li {
+      margin: 0 20px;
+    }
+
+    .menu a {
+      color: #f5f5f5;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+    }
+
+    .menu a:hover {
+      color: #f4c542;
+      border-bottom: 2px solid #f4c542;
+      padding-bottom: 3px;
+    }
+
+    .contenedor-reserva {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 30px;
+      background: rgba(250, 249, 248, 0.95);
+      border-radius: 18px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    .contenedor-reserva h2 {
+      font-size: 36px; 
+      color: #6b4f4f;
+      margin-bottom: 25px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr; 
+      gap: 20px;
+      text-align: left;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input[type="number"], input[type="tel"] {
+      max-width: 120px;
+    }
+
+    .full-width {
+      grid-column: 1 / 3; 
+    }
+
+    button {
+      grid-column: 1 / 3;
+      padding: 12px;
+      background-color: #6b4f4f;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #8b6262;
+    }
+
+    @media screen and (max-width: 768px) {
+      form {
+        grid-template-columns: 1fr; 
+      }
+      .full-width {
+        grid-column: 1;
+      }
+    }
+
+    footer {
+      background: rgba(68, 68, 68, 0.85);
+      color: #f3f1f1;
+      padding: 10px;
+      text-align: center;
+      margin-top: 40px;
+      border-top: 1px solid #ccc;
+    }
+
+    /* --- Estilos del popup --- */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .popup-contenido {
+      background: rgba(250, 249, 248, 0.98);
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      font-family: 'Playfair Display', serif;
+      animation: aparecer 0.3s ease;
+    }
+
+    .popup-contenido h3 {
+      color: #6b4f4f;
+      margin-bottom: 15px;
+    }
+
+    .popup button {
+      background-color: #6b4f4f;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .popup button:hover {
+      background-color: #8b6262;
+    }
+
+    @keyframes aparecer {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <img src="LOGO_2.png" alt="logo crepe & co" class="logo">
+    <ul class="menu">
+      <li><a href="contacto.html">VOLVER</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="contenedor-reserva">
+  <h2>RESERVACIÓN</h2>
+  <form id="form-reserva">
+    <div>
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required>
+    </div>
+
+    <div>
+      <label for="telefono">Número de teléfono:</label>
+      <input type="tel" id="telefono" name="telefono" required minlength="10" maxlength="10">
+    </div>
+
+    <div>
+      <label for="correo">Correo Electrónico:</label>
+      <input type="email" id="correo" name="correo" required>
+    </div>
+
+    <div>
+      <label for="sucursal">Sucursal:</label>
+      <select id="sucursal" name="sucursal" required>
+        <option value="">Selecciona una sucursal</option>
+        <option value="NEZA-LUNAR">NEZA-LUNAR</option>
+        <option value="BLUE-KIS">BLUE-KIS</option>
+        <option value="THUNDER-STORM">THUNDER-STORM</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="fecha">Fecha de reservación:</label>
+      <input type="date" id="fecha" name="fecha" required>
+    </div>
+
+    <div>
+      <label for="hora">Hora:</label>
+      <input type="time" id="hora" name="hora" required>
+    </div>
+
+    <div>
+      <label for="personas">Número de personas:</label>
+      <input type="number" id="personas" name="personas" min="1" value="1" required>
+    </div>
+
+    <div>
+      <label for="peticiones">Peticiones especiales:</label>
+      <textarea id="peticiones" name="peticiones" rows="3"></textarea>
+    </div>
+
+    <div class="full-width">
+      <label for="alergias">Restricciones alérgicas:</label>
+      <textarea id="alergias" name="alergias" rows="3"></textarea>
+    </div>
+
+    <button type="submit">Reservar</button>
+  </form>
+</section>
+
+<!-- POPUP DE CONFIRMACIÓN -->
+<div class="popup" id="popup">
+  <div class="popup-contenido" id="popup-contenido">
+    <h3>¡Reservación exitosa!</h3>
+    <p>Gracias por elegir <strong>Crepe & Co.</strong> 🍓</p>
+    <button onclick="cerrarPopup()">Cerrar</button>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Crepe & Co. Todos los derechos reservados
+</footer>
+
+<script>
+  const form = document.getElementById("form-reserva");
+  const popup = document.getElementById("popup");
+  const popupContenido = document.getElementById("popup-contenido");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const datos = new FormData(form);
+
+    fetch("guardar_reserva.php", {
+      method: "POST",
+      body: datos
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        popupContenido.innerHTML = `
+          <h3>¡Reservación exitosa! 🎉</h3>
+          <p>Gracias <b>${data.nombre}</b> por tu reservación en <b>${data.sucursal}</b>.</p>
+          <p>Fecha: <b>${data.fecha}</b> — Hora: <b>${data.hora}</b> — Personas: <b>${data.personas}</b></p>
+          <button onclick="cerrarPopup()">Cerrar</button>
+        `;
+        popup.style.display = "flex";
+        form.reset();
+      } else {
+        alert("Error al guardar la reservación.");
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Hubo un error al procesar tu solicitud.");
+    });
+  });
+
+  function cerrarPopup() {
+    popup.style.display = "none";
+  }
+</script>
+
+</body>
+</html>

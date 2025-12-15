@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crepe & Co.</title>
+
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: url("fondo3.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+  line-height: 1.7;
+}
+
+header {
+  background: rgba(40, 37, 37, 0.9);
+  backdrop-filter: blur(6px);
+  padding: 02px 15px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.logo {
+  width: 250px;   /* tamaño más equilibrado para encabezado */
+  height: auto;   /* mantiene proporción */
+}
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav img {
+      height: 55px;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    nav img:hover {
+      transform: scale(1.05);
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu li {
+      margin: 0 20px;
+    }
+
+    .menu a {
+      color: #f5f5f5;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+    }
+
+    .menu a:hover {
+      color: #f4c542;
+      border-bottom: 2px solid #f4c542;
+      padding-bottom: 3px;
+    }
+
+    .carrito a {
+      font-size: 22px;
+      color: #f5f5f5;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .carrito a:hover {
+      color: #f4c542;
+      transform: rotate(-10deg);
+    }
+
+    
+    .contenedor {
+      max-width: 1100px;
+      margin: 70px auto;
+      padding: 40px;
+      background: rgba(210, 180, 140, 0.95);
+      border-radius: 18px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .contenedor p {
+      font-size: 20px;
+      font-family: 'Playfair Display', serif;
+      color: #2c2c2c;
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+
+    .contenedor strong {
+      font-size: 22px;
+      color: #000;
+    }
+
+    
+    .contenedor img {
+      max-width: 260px;
+      margin-top: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .contenedor img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.35);
+    }
+
+    
+    .gif-cafe {
+      margin: 60px 40px;
+    }
+
+    .gif-cafe img {
+  max-width: 400px;  
+  border-radius: 14px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+  transition: transform 0.5s ease;
+}
+    .gif-cafe img:hover {
+      transform: scale(1.1);
+    }
+
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <img src="LOGO_2.png" alt="logo crepe & co" class="logo">
+      <ul class="menu">
+        <li><a href="crepe & co.html">INICIO</a></li>
+        <li><a href="contacto.html">SUCURSALES</a></li>
+        <li><a href="delivery.html">DELIVERY</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="contenedor">
+    <p>
+      Bienvenidos a <strong>Crepe & Co.</strong>, un rincón acogedor donde el aroma del café recién molido se mezcla con la dulzura de nuestros crepes artesanales.
+      Nacimos con la idea de crear un espacio que invite a compartir momentos especiales, inspirados en la tradición europea de disfrutar la comida con calma y buena compañía.
+      Desde nuestros inicios, hemos buscado ofrecer calidad en cada taza y en cada bocado, trabajando con ingredientes frescos y seleccionados que resaltan los sabores auténticos.  
+      En Crepe & Co. no solo encontrarás café y postres, sino una experiencia pensada para despertar tus sentidos y hacerte sentir como en casa.
+    </p>
+  </div>
+
+  <div class="gif-cafe" align="center">
+    <img src="esspreso.gif" alt="café espresso">
+    <img src="esspreso2.gif" alt="café espresso">
+    <img src="esspreso3.gif" alt="café espresso">
+
+  </div>
+
+</body>
+</html>
